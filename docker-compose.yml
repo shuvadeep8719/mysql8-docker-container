@@ -1,0 +1,19 @@
+# cat docker-compose.yml
+version: "3.3"
+services:
+  ### MySQL Container
+  mysql:
+    build:
+      args:
+        - MYSQL_DATABASE=${MYSQL_DATABASE}
+        - MYSQL_USER=${MYSQL_USER}
+        - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+        - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+    ports:
+      - "${MYSQL_PORT}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql #persitence storage
+      - ./my.cnf:/etc/mysql/conf.d/my.cnf # Mount custom configuration file
+
+volumes:
+  mysql_data: #Named volume for mysql data persistence
